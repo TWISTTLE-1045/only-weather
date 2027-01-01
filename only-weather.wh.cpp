@@ -1,6 +1,6 @@
 // ==WindhawkMod==
 // @id              only-weather
-// @name            Only Weather
+// @name            Only Weather — Native Taskbar Weather
 // @description     Native Windows 11 taskbar weather button with a Fluent Design weather flyout — no Widgets, no WebView, no news clutter.
 // @description:de  Nativer Windows 11 Taskleisten-Wetterbutton mit Fluent-Flyout — ohne Widgets, ohne WebView.
 // @description:es  Botón de clima nativo en la barra de tareas de Windows 11 con panel Fluent — sin Widgets ni WebView.
@@ -19,9 +19,10 @@
 // @description:vi  Nút thời tiết gốc trên thanh tác vụ Windows 11 với bảng Fluent — không Widgets, không WebView.
 // @description:zh-CN 原生 Windows 11 任务栏天气按钮与 Fluent 风格天气浮窗 — 无需小组件，无需 WebView。
 // @description:zh-TW 原生 Windows 11 工作列天氣按鈕與 Fluent 風格天氣浮窗 — 無需小工具，無需 WebView。
-// @version         0.1.0
+// @version         1.0.0
 // @author          Donver Keve
-// @github          https://github.com/TWISTTLE-1045/only-weather
+// @github          https://github.com/TWISTTLE-1045
+// @homepage        https://github.com/TWISTTLE-1045/only-weather
 // @include         explorer.exe
 // @architecture    x86-64
 // @compilerOptions -lole32 -loleaut32 -lruntimeobject -lwinhttp -lversion -lshell32

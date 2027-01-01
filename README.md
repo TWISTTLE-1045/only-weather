@@ -1,4 +1,4 @@
-# Only Weather (Windhawk Mod for Windows 11)
+# Only Weather — Native Taskbar Weather (Windhawk Mod)
 
 Built to strip away Microsoft's bloated Widgets board, MSN news feed, and WebView2 clutter — replacing it with the clean, lightweight, 100% native Windows 11 taskbar weather it should have been from the start.
 
