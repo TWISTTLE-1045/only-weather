@@ -41,5 +41,16 @@ No Windows Widgets (`Widgets.exe`), no Edge/WebView2, no clickbait news — **on
 - Targets **Windows 11** (`explorer.exe` / `Taskbar.View.dll`).
 - First load may take a few seconds while Windhawk downloads symbols for `Taskbar.View.dll`.
 
+## How it differs from existing weather mods
+Unlike [Taskbar Weather](https://windhawk.net/mods/taskbar-weather) (a standalone tool mod with a custom-drawn label and hover card) and [Skyglass — Live Weather Taskbar](https://windhawk.net/mods/skyglass-live-weather) (an animated live-sky Direct2D renderer), **Only Weather** focuses strictly on being a **100% native Windows 11 WinUI XAML replacement** inside `explorer.exe`: native `Button` (`ControlElevationBorderBrush`) + native `Flyout` with Windows 11 `KeySpline` motion, automatic `EnableTransparency` and `TaskbarAl` support, and optional hiding of the built-in Widgets button with zero WebView2 or animated sky overhead.
+
+## Privacy and network use
+All network requests are HTTPS GET calls made via native WinHTTP on a background thread at mod startup, every `Refresh interval` (default 15 minutes, minimum 5 minutes), on settings changes, and when clicking the flyout's Refresh button:
+- **`api.open-meteo.com/v1/forecast`**: Receives coordinates rounded to 3 decimal places (~100 m) to fetch current, hourly, and 5-day weather JSON.
+- **`geocoding-api.open-meteo.com/v1/search`**: Receives your manually entered city name and UI language code to resolve coordinates (cached until the city or language changes).
+- **`api.bigdatacloud.net/data/reverse-geocode-client`**: Receives rounded coordinates (~100 m) and UI language code to display a localized city name when using Windows Location or manual coordinates (cached until the rounded coordinates or language change).
+- **Windows Location Services**: In `Windows Location (Auto)` mode, the mod queries `Windows.Devices.Geolocation.Geolocator` each refresh cycle (Windows may show the location-in-use icon and list `explorer.exe` in Location privacy settings).
+- **Stopping all network requests**: Set `Location source` to `Manual` with an empty `Manual location` field, or disable the mod.
+
 ## Acknowledgements
 Inspired by **Taskbar Weather** by **DavidHiFi** and **Skyglass — Live Weather Taskbar** by **EvZem**. Special thanks to both creators for the great ideas and inspiration!
